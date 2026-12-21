@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updated": "04 Aug 2026",
-    "generated": "04 Aug 2026, 14:13",
-    "models": 10,
+    "updated": "21 Dec 2026",
+    "generated": "21 Dec 2026, 14:48",
+    "models": 15,
     "tracks": 2,
     "judge_model": "qwen/qwen3-max",
     "rubric_model": "anthropic/claude-opus-4.8"
@@ -12,6 +12,147 @@
       "key": "closed",
       "label": "Closed-book (recall from case name)",
       "leaderboard": [
+        {
+          "model": "Claude Fable 5.2",
+          "developer": "Anthropic",
+          "n": 50,
+          "n_valid": 50,
+          "cosine": {
+            "facts": 0.8201968421538671,
+            "issue": 0.5772382239906155,
+            "decision": 0.5349971755426757,
+            "reasons": 0.7868353939056396,
+            "ratio": 0.6152445764645286
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.7479859999999999,
+            "issue": 0.92,
+            "decision": 0.941714,
+            "reasons": 0.85993,
+            "ratio": 0.7852859999999999
+          },
+          "cosine_overall": 0.6669,
+          "judge_overall": null,
+          "rubric_overall": 0.8374,
+          "primary_overall": 0.8374,
+          "ci_lo": 0.807,
+          "ci_hi": 0.8677,
+          "strict_overall": 0.8374,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.10572192,
+          "avg_latency": 26.05448,
+          "tied_above": false,
+          "gap_above": null
+        },
+        {
+          "model": "Claude Opus 5.6",
+          "developer": "Anthropic",
+          "n": 50,
+          "n_valid": 50,
+          "cosine": {
+            "facts": 0.8206902556121349,
+            "issue": 0.5750358174650037,
+            "decision": 0.5627102365299147,
+            "reasons": 0.7849721789360047,
+            "ratio": 0.6120037666481474
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.7193780000000001,
+            "issue": 0.92,
+            "decision": 0.963714,
+            "reasons": 0.8495199999999999,
+            "ratio": 0.7628579999999999
+          },
+          "cosine_overall": 0.6711,
+          "judge_overall": null,
+          "rubric_overall": 0.8267,
+          "primary_overall": 0.8267,
+          "ci_lo": 0.7905,
+          "ci_hi": 0.8614,
+          "strict_overall": 0.8267,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.04042576,
+          "avg_latency": 15.92052,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.0107,
+            "lo": -0.0121,
+            "hi": 0.0337,
+            "n": 50,
+            "significant": false
+          }
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "developer": "Anthropic",
+          "n": 50,
+          "n_valid": 50,
+          "cosine": {
+            "facts": 0.8221855772038301,
+            "issue": 0.553302737218993,
+            "decision": 0.5319392492576521,
+            "reasons": 0.7720763045549393,
+            "ratio": 0.5989565272694048
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.634826,
+            "issue": 0.8966660000000001,
+            "decision": 0.922214,
+            "reasons": 0.7823260000000001,
+            "ratio": 0.7660720000000001
+          },
+          "cosine_overall": 0.6557,
+          "judge_overall": null,
+          "rubric_overall": 0.7693,
+          "primary_overall": 0.7693,
+          "ci_lo": 0.7234,
+          "ci_hi": 0.8125,
+          "strict_overall": 0.7693,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.022601880000000005,
+          "avg_latency": 14.142439999999999,
+          "tied_above": false,
+          "gap_above": {
+            "diff": 0.0574,
+            "lo": 0.0308,
+            "hi": 0.0874,
+            "n": 50,
+            "significant": true
+          }
+        },
         {
           "model": "Claude Opus 5",
           "developer": "Anthropic",
@@ -52,8 +193,63 @@
           "error_rate": 0.0,
           "avg_cost": 0.09267619999999999,
           "avg_latency": 50.376360000000005,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.027,
+            "lo": -0.0062,
+            "hi": 0.0615,
+            "n": 49,
+            "significant": false
+          }
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "developer": "OpenAI",
+          "n": 50,
+          "n_valid": 48,
+          "cosine": {
+            "facts": 0.8042236080636149,
+            "issue": 0.575840099060789,
+            "decision": 0.5104458937619595,
+            "reasons": 0.7779425034920374,
+            "ratio": 0.5827276273207231
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.58066875,
+            "issue": 0.9215270833333333,
+            "decision": 0.8557270833333334,
+            "reasons": 0.6064937499999999,
+            "ratio": 0.58445
+          },
+          "cosine_overall": 0.6502,
+          "judge_overall": null,
+          "rubric_overall": 0.6591,
+          "primary_overall": 0.6591,
+          "ci_lo": 0.6098,
+          "ci_hi": 0.7042,
+          "strict_overall": 0.6327,
+          "groundedness": null,
+          "format_rate": 0.96,
+          "refusal_rate": 0.04,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.03300864,
+          "avg_latency": 22.5127,
           "tied_above": false,
-          "gap_above": null
+          "gap_above": {
+            "diff": 0.0958,
+            "lo": 0.0601,
+            "hi": 0.1305,
+            "n": 48,
+            "significant": true
+          }
         },
         {
           "model": "Claude Opus 4.8",
@@ -95,13 +291,13 @@
           "error_rate": 0.0,
           "avg_cost": 0.0261117,
           "avg_latency": 17.15492,
-          "tied_above": false,
+          "tied_above": true,
           "gap_above": {
-            "diff": 0.1295,
-            "lo": 0.0995,
-            "hi": 0.1607,
-            "n": 47,
-            "significant": true
+            "diff": 0.0249,
+            "lo": -0.0069,
+            "hi": 0.0561,
+            "n": 46,
+            "significant": false
           }
         },
         {
@@ -154,6 +350,55 @@
           }
         },
         {
+          "model": "GPT-6.2 Sol",
+          "developer": "OpenAI",
+          "n": 50,
+          "n_valid": 48,
+          "cosine": {
+            "facts": 0.7966489882572837,
+            "issue": 0.5553462441931379,
+            "decision": 0.5103419613330922,
+            "reasons": 0.7155787280450264,
+            "ratio": 0.5447679197585041
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.4579729166666667,
+            "issue": 0.8611104166666667,
+            "decision": 0.9061749999999998,
+            "reasons": 0.49172083333333333,
+            "ratio": 0.45505833333333334
+          },
+          "cosine_overall": 0.6245,
+          "judge_overall": null,
+          "rubric_overall": 0.5574,
+          "primary_overall": 0.5574,
+          "ci_lo": 0.5192,
+          "ci_hi": 0.596,
+          "strict_overall": 0.5351,
+          "groundedness": null,
+          "format_rate": 0.96,
+          "refusal_rate": 0.04,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.00861716,
+          "avg_latency": 17.29222,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.0199,
+            "lo": -0.0614,
+            "hi": 0.0958,
+            "n": 30,
+            "significant": false
+          }
+        },
+        {
           "model": "GPT-5.6",
           "developer": "OpenAI",
           "n": 50,
@@ -195,10 +440,10 @@
           "avg_latency": 57.79246000000001,
           "tied_above": true,
           "gap_above": {
-            "diff": -0.0115,
-            "lo": -0.09,
-            "hi": 0.0602,
-            "n": 25,
+            "diff": 0.0216,
+            "lo": -0.021,
+            "hi": 0.0711,
+            "n": 42,
             "significant": false
           }
         },
@@ -595,6 +840,104 @@
           }
         },
         {
+          "model": "Claude Fable 5.2",
+          "developer": "Anthropic",
+          "n": 20,
+          "n_valid": 20,
+          "cosine": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.9670650000000001,
+            "issue": 1.0,
+            "decision": 0.9928549999999999,
+            "reasons": 0.9928250000000001,
+            "ratio": 1.0
+          },
+          "cosine_overall": null,
+          "judge_overall": null,
+          "rubric_overall": 0.9854,
+          "primary_overall": 0.9854,
+          "ci_lo": 0.9751,
+          "ci_hi": 0.9951,
+          "strict_overall": 0.9854,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.2226516,
+          "avg_latency": 21.715849999999996,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.0012,
+            "lo": -0.0097,
+            "hi": 0.0112,
+            "n": 20,
+            "significant": false
+          }
+        },
+        {
+          "model": "Claude Opus 5.6",
+          "developer": "Anthropic",
+          "n": 20,
+          "n_valid": 20,
+          "cosine": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.965005,
+            "issue": 0.97,
+            "decision": 1.0,
+            "reasons": 0.99375,
+            "ratio": 1.0
+          },
+          "cosine_overall": null,
+          "judge_overall": null,
+          "rubric_overall": 0.984,
+          "primary_overall": 0.984,
+          "ci_lo": 0.9721,
+          "ci_hi": 0.9945,
+          "strict_overall": 0.984,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.1154418,
+          "avg_latency": 18.874599999999997,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.0014,
+            "lo": -0.0095,
+            "hi": 0.0126,
+            "n": 20,
+            "significant": false
+          }
+        },
+        {
           "model": "Claude Opus 4.8",
           "developer": "Anthropic",
           "n": 20,
@@ -636,9 +979,58 @@
           "avg_latency": 25.17555,
           "tied_above": true,
           "gap_above": {
-            "diff": 0.0128,
-            "lo": -0.0054,
-            "hi": 0.0261,
+            "diff": 0.0101,
+            "lo": -0.0045,
+            "hi": 0.0231,
+            "n": 20,
+            "significant": false
+          }
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "developer": "Anthropic",
+          "n": 20,
+          "n_valid": 20,
+          "cosine": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.918295,
+            "issue": 1.0,
+            "decision": 1.0,
+            "reasons": 0.9787549999999999,
+            "ratio": 1.0
+          },
+          "cosine_overall": null,
+          "judge_overall": null,
+          "rubric_overall": 0.966,
+          "primary_overall": 0.966,
+          "ci_lo": 0.943,
+          "ci_hi": 0.9845,
+          "strict_overall": 0.966,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.0580569,
+          "avg_latency": 15.735899999999997,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.0079,
+            "lo": -0.0111,
+            "hi": 0.0314,
             "n": 20,
             "significant": false
           }
@@ -685,11 +1077,60 @@
           "avg_latency": 30.924349999999993,
           "tied_above": false,
           "gap_above": {
-            "diff": 0.0401,
-            "lo": 0.024,
-            "hi": 0.0571,
+            "diff": 0.0322,
+            "lo": 0.0082,
+            "hi": 0.0519,
             "n": 20,
             "significant": true
+          }
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "developer": "OpenAI",
+          "n": 20,
+          "n_valid": 20,
+          "cosine": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.8439,
+            "issue": 0.97,
+            "decision": 0.9857099999999999,
+            "reasons": 0.9364699999999999,
+            "ratio": 1.0
+          },
+          "cosine_overall": null,
+          "judge_overall": null,
+          "rubric_overall": 0.9247,
+          "primary_overall": 0.9247,
+          "ci_lo": 0.898,
+          "ci_hi": 0.9484,
+          "strict_overall": 0.9247,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.129174,
+          "avg_latency": 23.0219,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.0091,
+            "lo": -0.0121,
+            "hi": 0.0319,
+            "n": 20,
+            "significant": false
           }
         },
         {
@@ -734,9 +1175,9 @@
           "avg_latency": 9.730300000000002,
           "tied_above": true,
           "gap_above": {
-            "diff": 0.02,
-            "lo": -0.0085,
-            "hi": 0.0477,
+            "diff": 0.0109,
+            "lo": -0.0256,
+            "hi": 0.0425,
             "n": 20,
             "significant": false
           }
@@ -840,6 +1281,55 @@
           }
         },
         {
+          "model": "GPT-6.2 Sol",
+          "developer": "OpenAI",
+          "n": 20,
+          "n_valid": 20,
+          "cosine": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "judge": {
+            "facts": null,
+            "issue": null,
+            "decision": null,
+            "reasons": null,
+            "ratio": null
+          },
+          "rubric": {
+            "facts": 0.72157,
+            "issue": 1.0,
+            "decision": 0.9475300000000001,
+            "reasons": 0.8643000000000001,
+            "ratio": 0.9800000000000001
+          },
+          "cosine_overall": null,
+          "judge_overall": null,
+          "rubric_overall": 0.8622,
+          "primary_overall": 0.8622,
+          "ci_lo": 0.8287,
+          "ci_hi": 0.8951,
+          "strict_overall": 0.8622,
+          "groundedness": null,
+          "format_rate": 1.0,
+          "refusal_rate": 0.0,
+          "truncation_rate": 0.0,
+          "error_rate": 0.0,
+          "avg_cost": 0.027590000000000003,
+          "avg_latency": 12.0329,
+          "tied_above": true,
+          "gap_above": {
+            "diff": 0.0257,
+            "lo": -0.0002,
+            "hi": 0.0534,
+            "n": 20,
+            "significant": false
+          }
+        },
+        {
           "model": "Gemini 2.5 Pro",
           "developer": "Google",
           "n": 20,
@@ -881,9 +1371,9 @@
           "avg_latency": 35.90375000000001,
           "tied_above": false,
           "gap_above": {
-            "diff": 0.1085,
-            "lo": 0.0693,
-            "hi": 0.151,
+            "diff": 0.0869,
+            "lo": 0.0499,
+            "hi": 0.1257,
             "n": 18,
             "significant": true
           }

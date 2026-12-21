@@ -20,8 +20,8 @@ The above chart shows a sample benchmark comparing different models' performance
 Any model available on OpenRouter. The default `ai_models.csv` ships with a
 curated frontier set spanning the major labs:
 
-- Anthropic — Claude Opus 5, Claude Opus 4.8, Claude Sonnet 4.6
-- OpenAI — GPT-5.6, GPT-5.5
+- Anthropic — Claude Opus 5.6, Claude Fable 5.2, Claude Sonnet 5.6, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 4.6
+- OpenAI — GPT-6.3 Astra, GPT-6.2 Sol, GPT-5.6, GPT-5.5
 - Google — Gemini 2.5 Pro
 - xAI — Grok 4.5
 - DeepSeek — DeepSeek Chat v3.1
@@ -42,7 +42,9 @@ the benchmark runs two tracks:
 - **Open-book / temporal holdout** — the model is given the full decision text
   (from [A2AJ](https://a2aj.ca/)) and must brief it. This is a reading task, not
   recall; using decisions issued *after* model training cutoffs makes it
-  contamination-resistant.
+  contamination-resistant. The current holdout is mid-2026 decisions, so models
+  with later cutoffs (e.g. Claude Opus 5.6, October 2026) get a reading test but
+  not a true temporal holdout.
 
 ## Metrics
 
@@ -86,6 +88,7 @@ are not statistically distinguishable are flagged.
    ```
    Edit `.env` and add your API key:
    - `OPENROUTER_API_KEY`: Your OpenRouter API key (get one at https://openrouter.ai/keys). To use a different provider, implement the `LLM_Wrapper` interface (see `llm/openrouter.py`).
+   - Optional: set `LLM_DIRECT=1` plus any of `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` to call those labs' own APIs instead of OpenRouter. Model ids in `ai_models.csv` stay the same; anything without a direct key still goes through OpenRouter.
 
 3. Prepare your test cases:
    - Place your test cases in `random_cases.csv` or use `app_get_random_cases_from_fandom.py` to scrape random cases from Fandom.

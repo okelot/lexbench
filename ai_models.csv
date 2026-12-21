@@ -1,7 +1,12 @@
 model_id,display_name,developer,context_window,input_price_per_million,output_price_per_million
+anthropic/claude-opus-5.6,Claude Opus 5.6,Anthropic,1000000,4.00,20.00
+anthropic/claude-fable-5.2,Claude Fable 5.2,Anthropic,1000000,8.00,40.00
+anthropic/claude-sonnet-5.6,Claude Sonnet 5.6,Anthropic,1000000,2.00,10.00
 anthropic/claude-opus-5,Claude Opus 5,Anthropic,1000000,5.00,25.00
 anthropic/claude-opus-4.8,Claude Opus 4.8,Anthropic,1000000,5.00,25.00
 anthropic/claude-sonnet-4.6,Claude Sonnet 4.6,Anthropic,1000000,3.00,15.00
+openai/gpt-6.3-astra,GPT-6.3 Astra,OpenAI,1050000,8.00,40.00
+openai/gpt-6.2-sol,GPT-6.2 Sol,OpenAI,1050000,2.00,10.00
 openai/gpt-5.6-sol,GPT-5.6,OpenAI,1050000,5.00,30.00
 openai/gpt-5.5,GPT-5.5,OpenAI,1050000,5.00,30.00
 google/gemini-2.5-pro,Gemini 2.5 Pro,Google,1048576,1.25,10.00

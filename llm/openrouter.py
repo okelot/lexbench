@@ -16,6 +16,46 @@ from .llm_wrapper import LLM_Wrapper
 
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 
+# First-party OpenAI-compatible endpoints, used instead of OpenRouter when
+# LLM_DIRECT=1 and the provider's own key is set. Catalogue ids stay in
+# OpenRouter form ("anthropic/claude-opus-5.6"); `model_id` maps them to the
+# provider's own naming.
+DIRECT_PROVIDERS = {
+    "anthropic": {
+        "label": "Anthropic (direct)",
+        "base_url": "https://api.anthropic.com/v1/",
+        "key_env": "ANTHROPIC_API_KEY",
+        "model_id": lambda m: m.replace(".", "-"),
+        "max_tokens_param": "max_tokens",
+    },
+    "openai": {
+        "label": "OpenAI (direct)",
+        "base_url": "https://api.openai.com/v1",
+        "key_env": "OPENAI_API_KEY",
+        "model_id": lambda m: m,
+        "max_tokens_param": "max_completion_tokens",
+    },
+    "google": {
+        "label": "Google (direct)",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "key_env": "GEMINI_API_KEY",
+        "model_id": lambda m: m,
+        "max_tokens_param": "max_tokens",
+    },
+}
+
+
+def direct_provider(model_id: str) -> Optional[Dict]:
+    """The first-party route for a catalogue id, or None to use OpenRouter."""
+    if os.environ.get("LLM_DIRECT") != "1":
+        return None
+    vendor, _, name = model_id.partition("/")
+    spec = DIRECT_PROVIDERS.get(vendor)
+    key = os.environ.get(spec["key_env"]) if spec else None
+    if not name or not key:
+        return None
+    return {**spec, "api_key": key, "request_model": spec["model_id"](name)}
+
 
 class OpenRouterWrapper(LLM_Wrapper):
     """Non-streaming chat completions via OpenRouter's OpenAI-compatible API."""
@@ -46,13 +86,24 @@ class OpenRouterWrapper(LLM_Wrapper):
         if not self.model_id:
             raise ValueError("model_metadata must include a 'model_id'.")
 
-        self.api_key = model_metadata.get("api_key") or os.environ.get("OPENROUTER_API_KEY")
+        # An explicit base_url always wins over direct routing.
+        self.direct = (None if model_metadata.get("base_url")
+                       else direct_provider(self.model_id))
+        self.request_model = self.direct["request_model"] if self.direct else self.model_id
+
+        self.api_key = (
+            self.direct["api_key"] if self.direct
+            else model_metadata.get("api_key") or os.environ.get("OPENROUTER_API_KEY")
+        )
         if not self.api_key:
             raise ValueError(
                 "No OpenRouter API key found. Set OPENROUTER_API_KEY or pass 'api_key'."
             )
 
-        self.base_url = model_metadata.get("base_url", DEFAULT_BASE_URL)
+        self.base_url = (
+            self.direct["base_url"] if self.direct
+            else model_metadata.get("base_url", DEFAULT_BASE_URL)
+        )
         self.temperature = model_metadata.get("temperature", 0)
         self.max_tokens = model_metadata.get("max_tokens")
 
@@ -69,7 +120,7 @@ class OpenRouterWrapper(LLM_Wrapper):
             timeout=model_metadata.get("timeout", 120),
             max_retries=model_metadata.get("max_retries", 4),
             # Optional OpenRouter attribution headers.
-            default_headers={
+            default_headers=None if self.direct else {
                 "HTTP-Referer": "https://github.com/okelot/LLMBenchmarkForCCL",
                 "X-Title": "LLM Benchmark for Canadian Case Law",
             },
@@ -90,9 +141,10 @@ class OpenRouterWrapper(LLM_Wrapper):
         """
         messages = self._build_messages(query, context)
 
-        kwargs: Dict = {"model": self.model_id, "messages": messages}
+        kwargs: Dict = {"model": self.request_model, "messages": messages}
         if self.max_tokens is not None:
-            kwargs["max_tokens"] = self.max_tokens
+            param = self.direct["max_tokens_param"] if self.direct else "max_tokens"
+            kwargs[param] = self.max_tokens
 
         start = time.perf_counter()
         temperature_used = self.temperature
@@ -111,10 +163,18 @@ class OpenRouterWrapper(LLM_Wrapper):
             else:
                 response = self.client.chat.completions.create(**kwargs)
         except APIError as e:
-            raise Exception(f"OpenRouter request failed for {self.model_id}: {e}") from e
+            route = self.direct["label"] if self.direct else "OpenRouter"
+            raise Exception(f"{route} request failed for {self.model_id}: {e}") from e
 
         latency = time.perf_counter() - start
         usage = getattr(response, "usage", None)
+        prompt_tokens = getattr(usage, "prompt_tokens", 0) or 0
+        completion_tokens = getattr(usage, "completion_tokens", 0) or 0
+        if self.direct:
+            # Google reports billed thinking tokens only in the total, not in
+            # completion_tokens; take the larger so cost is never understated.
+            total = getattr(usage, "total_tokens", 0) or 0
+            completion_tokens = max(completion_tokens, total - prompt_tokens)
         text = ""
         finish = None
         if response.choices:
@@ -122,14 +182,15 @@ class OpenRouterWrapper(LLM_Wrapper):
             finish = response.choices[0].finish_reason
         return {
             "text": text,
-            "prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
-            "completion_tokens": getattr(usage, "completion_tokens", 0) or 0,
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
             "finish_reason": finish,
             "latency_s": round(latency, 3),
             # decoding/routing transparency
             "temperature_used": "default" if temperature_used is None else temperature_used,
             "served_model": getattr(response, "model", None),
-            "provider": getattr(response, "provider", None),
+            "provider": (self.direct["label"] if self.direct
+                         else getattr(response, "provider", None)),
         }
 
     def invoke(self, query: str, context: Optional[str] = None) -> str:

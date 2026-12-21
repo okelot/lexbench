@@ -211,7 +211,8 @@ def aggregate(df: pd.DataFrame):
             "strict_overall": strict,
             "_per_case": per_case,
             "groundedness": (round(float(scored[ground_cols].mean(axis=1).mean()), 4)
-                             if ground_cols and len(scored) else None),
+                             if ground_cols and scored[ground_cols].notna().any(axis=None)
+                             else None),
             "format_rate": _col_mean(sub, "format_ok"),
             "refusal_rate": _col_mean(sub, "refused"),
             "truncation_rate": trunc_rate,
@@ -254,8 +255,8 @@ def aggregate(df: pd.DataFrame):
 def build_chart_svg(rows, sections, primary):
     if not rows or not sections:
         return ""
-    W, H = 860, 430
-    ml, mr, mt, mb = 46, 18, 22, 104
+    W, H = 860, 448
+    ml, mr, mt, mb = 46, 18, 22, 122
     pw, ph = W - ml - mr, H - mt - mb
     n = len(rows)
     gw = pw / n
@@ -276,7 +277,7 @@ def build_chart_svg(rows, sections, primary):
                      f'height="{bh:.1f}" fill="{SECTION_COLOR[s]}"><title>{html.escape(r["model"])} · {s}: {v:.3f}</title></rect>')
         cx = ml + gw * gi + gw / 2
         ly = mt + ph + 14
-        p.append(f'<text x="{cx:.1f}" y="{ly:.1f}" class="xtick" transform="rotate(-22 {cx:.1f} {ly:.1f})">{html.escape(r["model"])}</text>')
+        p.append(f'<text x="{cx:.1f}" y="{ly:.1f}" class="xtick" transform="rotate(-58 {cx:.1f} {ly:.1f})">{html.escape(r["model"])}</text>')
     p.append("</svg>")
     return "".join(p)
 
@@ -555,8 +556,9 @@ def _dataset_section(tracks, meta):
         'summaries scraped from public case-brief wikis; used as reference answers.</p>'
         '<p><b>Open-book &amp; temporal holdout</b> — full decision text from '
         '<a href="https://a2aj.ca/">A2AJ</a> (Access to Algorithmic Justice), an '
-        'open corpus of 191k+ Canadian decisions. Holdout cases are drawn from dates '
-        'that postdate current model training cutoffs.</p></div>'
+        'open corpus of 191k+ Canadian decisions. Holdout cases are mid-2026 decisions, '
+        'issued after the training cutoffs of the models on the board at launch; '
+        'some newer models have later cutoffs (see Contamination controls).</p></div>'
         '<div><h3>Composition</h3>'
         f'<dl class="dl">{rows}</dl>'
         '<p style="margin-top:12px"><b>Licensing.</b> A2AJ methods are MIT; individual '
@@ -571,7 +573,8 @@ def _repro_section(meta):
         '<section id="reproducibility"><div class="wrap"><h2 class="h2">Reproducibility &amp; contamination</h2>'
         '<div class="grid2">'
         '<div><h3>How to reproduce</h3><dl class="dl">'
-        '<dt>models</dt><dd>pinned in ai_models.csv (OpenRouter ids)</dd>'
+        '<dt>models</dt><dd>pinned in ai_models.csv (OpenRouter ids; some rows were run '
+        'on the provider\'s own API — recorded per row)</dd>'
         '<dt>decoding</dt><dd>temperature 0, capped max tokens</dd>'
         f'<dt>judge</dt><dd>{html.escape(meta.get("judge_model","—"))}</dd>'
         f'<dt>rubric author/grader</dt><dd>{html.escape(meta.get("rubric_model","—"))}</dd>'
@@ -583,15 +586,20 @@ def _repro_section(meta):
         '<p>Closed-book uses public cases whose summaries may appear in training data, '
         'so a high score there can reflect memorisation. The <b>open-book</b> and '
         '<b>temporal holdout</b> tracks counter this: open-book supplies the text (a '
-        'reading task, not recall), and the holdout uses decisions issued after model '
-        'cutoffs, which cannot have been memorised.</p>'
+        'reading task, not recall), and the holdout uses mid-2026 decisions that '
+        'postdate the training cutoffs of the original models. Models released since '
+        'may have been trained on data from after those decisions (Claude Opus 5.6 and '
+        'Sonnet 5.6, for example, list an October 2026 cutoff), so for them this track '
+        'is a reading test but no longer a true temporal holdout.</p>'
         '<p class="note">Provider routing on OpenRouter may vary backend/quantization '
         'run to run (served model/provider are recorded per row in newer runs); pin a '
         'provider for byte-exact reproducibility. Some reasoning models ignore the '
         'requested temperature — the decoding config actually applied is recorded, not '
         'assumed.</p>'
         '<p class="note"><b>Judge caveats.</b> Current data is graded by a judge from a '
-        'family with no contestant on the board (Qwen), blind to model identity. A '
+        'family with no contestant on the board (Qwen), blind to model identity; models '
+        'showing — in the Judge and Grounded columns have not been through that judge '
+        'yet and are ranked on the rubric score only. A '
         'judge-swap experiment (OpenAI-family judge vs cross-family judge, same briefs) '
         'shifted absolute scores materially and moved mid-table order — treat scores as '
         'judge-relative, not absolute. Notably, the OpenAI judge ranked an OpenAI model '
