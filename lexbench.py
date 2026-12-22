@@ -513,7 +513,7 @@ def _methodology_section(has_judge):
         'grader model only verifies whether each criterion is met. Score = weight met ÷ '
         'total weight. Checking a specific criterion is far more verifiable than holistic '
         'scoring, which restores discrimination at the top. Rubrics are versioned in '
-        '<a href="https://github.com/okelot/LLMBenchmarkForCCL/blob/main/rubrics/rubrics.json">rubrics/rubrics.json</a>.</li>'
+        '<a href="https://github.com/okelot/lexbench/blob/main/rubrics/rubrics.json">rubrics/rubrics.json</a>.</li>'
         f'<li><span class="k">judge score</span> — {judge_def}</li>'
         '<li><span class="k">cosine</span> — embedding similarity (all-mpnet-base-v2) '
         'between the brief and the reference. A cheap topical signal, kept as a '
@@ -580,7 +580,7 @@ def _repro_section(meta):
         f'<dt>rubric author/grader</dt><dd>{html.escape(meta.get("rubric_model","—"))}</dd>'
         '<dt>embedding</dt><dd>all-mpnet-base-v2</dd>'
         '<dt>prompt</dt><dd>fixed system + task prompt (see benchmark.py)</dd>'
-        '<dt>code</dt><dd><a href="https://github.com/okelot/LLMBenchmarkForCCL">okelot/LLMBenchmarkForCCL</a></dd>'
+        '<dt>code</dt><dd><a href="https://github.com/okelot/lexbench">okelot/lexbench</a></dd>'
         '</dl></div>'
         '<div><h3>Contamination controls</h3>'
         '<p>Closed-book uses public cases whose summaries may appear in training data, '
@@ -611,7 +611,7 @@ def _repro_section(meta):
     )
 
 
-SITE_URL = "https://okelot.github.io/LLMBenchmarkForCCL/"
+SITE_URL = "https://lexbench.ca/"
 
 FAVICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
            "<rect width='64' height='64' rx='10' fill='%237b1e2b'/>"
@@ -710,7 +710,7 @@ def render(tracks, meta):
              '<a href="#dataset">Dataset</a>'
              '<a href="#reproducibility">Reproducibility</a>'
              '<a href="lawyers.html">For lawyers</a>'
-             '<a href="https://github.com/okelot/LLMBenchmarkForCCL">GitHub</a></div>'
+             '<a href="https://github.com/okelot/lexbench">GitHub</a></div>'
              '<button id="themetoggle" class="tbtn" type="button" '
              'aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>'
              '</div></nav>')
@@ -758,7 +758,8 @@ def render(tracks, meta):
     p.append('<footer><div class="wrap">')
     p.append(f'<span>LexBench · generated {meta["generated"]}</span>')
     p.append('<span>data: <a href="https://a2aj.ca/">A2AJ</a> &amp; public case-brief wikis</span>')
-    p.append('<span><a href="https://github.com/okelot/LLMBenchmarkForCCL">github.com/okelot/LLMBenchmarkForCCL</a></span>')
+    p.append('<span>Sponsored by <a href="https://lexaren.com/" rel="sponsored">Lexaren</a></span>')
+    p.append('<span><a href="https://github.com/okelot/lexbench">github.com/okelot/lexbench</a></span>')
     p.append("</div></footer>")
     p.append("<script>" + PAGE_JS + "</script></body></html>")
     return "".join(p)

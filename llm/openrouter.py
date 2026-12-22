@@ -121,7 +121,7 @@ class OpenRouterWrapper(LLM_Wrapper):
             max_retries=model_metadata.get("max_retries", 4),
             # Optional OpenRouter attribution headers.
             default_headers=None if self.direct else {
-                "HTTP-Referer": "https://github.com/okelot/LLMBenchmarkForCCL",
+                "HTTP-Referer": "https://github.com/okelot/lexbench",
                 "X-Title": "LLM Benchmark for Canadian Case Law",
             },
         )

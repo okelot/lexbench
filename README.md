@@ -1,5 +1,7 @@
 # LLM Benchmark for Canadian Case Law (CCL)
 
+**Live leaderboard:** [lexbench.ca](https://lexbench.ca/) · **Sponsored by [Lexaren](https://lexaren.com/)**
+
 A comprehensive benchmarking tool for evaluating frontier Large Language Models (LLMs) on their ability to analyze and understand Canadian case law. This project tests models against human-annotated case briefs to measure their accuracy and performance across multiple dimensions.
 
 All models are accessed through a single [OpenRouter](https://openrouter.ai/) API key, so adding or swapping a frontier model only means editing one row in `ai_models.csv`.
@@ -79,7 +81,7 @@ are not statistically distinguishable are flagged.
 1. Clone the repository:
    ```bash
    git clone [repository-url]
-   cd LLMBenchmarkForCCL
+   cd lexbench
    ```
 
 2. Set up environment variables:
@@ -160,7 +162,7 @@ To publish it for free with **GitHub Pages**:
 1. Commit and push the `docs/` folder.
 2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a
    branch**, then choose **Branch: `main`, Folder: `/docs`** and save.
-3. The site goes live at `https://okelot.github.io/LLMBenchmarkForCCL/`.
+3. The site goes live at `https://lexbench.ca/`.
 
 Each subsequent run overwrites `docs/index.html`; commit and push to update the
 live site (`docs/.nojekyll` is included so Pages serves the files as-is).
