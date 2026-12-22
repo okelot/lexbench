@@ -407,6 +407,8 @@ a:hover{color:var(--claret2)}
 .wordmark{font-family:var(--serif);font-weight:600;font-size:clamp(46px,9vw,84px);line-height:.92;letter-spacing:-.015em;margin:0;text-wrap:balance}
 .wordmark .lex{color:var(--ink)}.wordmark .bench{color:var(--claret)}
 .thesis{font-family:var(--serif);font-size:clamp(19px,2.6vw,25px);color:var(--ink2);max-width:36ch;margin:16px 0 0;text-wrap:balance}
+.sponsor{font-family:var(--serif);font-size:18px;color:var(--ink2);margin:14px 0 0}
+.sponsor a{color:var(--claret);font-weight:600}
 .cite{font-family:var(--mono);font-size:12.5px;color:var(--soft);margin:22px 0 0;padding-top:12px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 18px}
 .cite b{color:var(--ink);font-weight:600}
 .leader{display:flex;align-items:baseline;gap:14px;margin:26px 0 0;flex-wrap:wrap}
@@ -720,6 +722,7 @@ def render(tracks, meta):
     p.append('<p class="eyebrow">Canadian Case-Law Benchmark</p>')
     p.append('<h1 class="wordmark"><span class="lex">Lex</span><span class="bench">Bench</span></h1>')
     p.append('<p class="thesis">Frontier language models, judged on how faithfully they brief Canadian case law.</p>')
+    p.append('<p class="sponsor">Sponsored by <a href="https://lexaren.com/" rel="sponsored">Lexaren</a></p>')
     if leader and leader["primary_overall"] is not None:
         p.append(f'<div class="leader"><span class="lab">Leader · {html.escape(lead_track["label"])}</span>'
                  f'<span class="who">{html.escape(leader["model"])}</span>'
